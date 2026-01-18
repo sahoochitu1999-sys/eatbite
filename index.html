@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eat & Bite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <!-- Logo -->
+        <div class="logo">
+            <span>🍔</span> Eat & Bite
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links" id="navLinks">
+			<li><a href="#home">Home</a></li>
+			<li><a href="#menu">Menu</a></li>
+			<li><a href="#specials">Specials</a></li>
+			<li><a href="#about">About</a></li>
+			<li><a href="#contact">Contact</a></li>
+		</ul>
+
+
+        <!-- CTA Button -->
+        <a href="https://wa.me/917205457362?text=Hello%20Eat%20%26%20Bite,%20I%20want%20to%20place%20an%20order"
+   class="btn-order"
+   target="_blank">
+   Order Now
+</a>
+		<button onclick="openCart()" class="btn-order cart-btn" style="margin-left:10px; position:relative;">
+			🛒 Cart
+			<span id="cartCount" class="cart-count">0</span>
+		</button>
+
+        <!-- Mobile Menu Icon -->
+        <div class="menu-toggle" id="menuToggle">
+			☰
+		</div>
+    </nav>
+</header>
+<section class="hero" id="home">
+    <div class="hero-container">
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <h1>
+                Fresh <span>Food</span>, <br>
+                Fast <span>Bites</span>
+            </h1>
+            <p>
+                Enjoy delicious Pizza, Burgers, Momos & Sandwiches <br>
+                made fresh, delivered fast – only at <strong>Eat & Bite</strong>.
+            </p>
+
+            <div class="hero-buttons">
+				<a href="https://wa.me/917205457362?text=Hello%20Eat%20%26%20Bite,%20I%20want%20to%20place%20an%20order"
+					class="btn primary"
+					target="_blank">
+					Order Now
+				</a>
+
+				<a href="tel:+917205457362" class="btn secondary">
+					Call Now
+				</a>
+
+				<a href="#menu" class="btn secondary">
+					View Menu
+				</a>
+
+			</div>
+
+        </div>
+
+        <!-- Hero Image -->
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1606755962773-0f5a54e5a0c1"
+                 alt="">
+        </div>
+
+    </div>
+</section>
+
+<!-- MENU PREVIEW SECTION -->
+<section class="menu-preview" id="menu">
+    <div class="menu-container">
+
+        <h2 class="section-title">Our <span>Menu</span></h2>
+        <p class="section-subtitle">
+            Freshly prepared favorites just for you
+        </p>
+
+<!-- MENU SEARCH -->
+<div class="menu-search">
+    <input
+        type="text"
+        id="menuSearch"
+        placeholder="🔍 Search food..."
+        onkeyup="searchMenu()"
+    >
+</div>
+
+<!-- CATEGORY FILTER -->
+<div class="category-filter">
+    <button class="cat-btn active" data-type="all" onclick="filterMenu('all')">
+        🍽️ All
+    </button>
+    <button class="cat-btn" data-type="veg" onclick="filterMenu('veg')">
+        🟢 Veg
+    </button>
+    <button class="cat-btn" data-type="nonveg" onclick="filterMenu('nonveg')">
+        🔴 Non-Veg
+    </button>
+	<button class="cat-btn" data-type="milkshake" onclick="filterMenu('milkshake')">
+    🥤 Milkshake
+	</button>
+	<button class="cat-btn" data-type="desserts" onclick="filterMenu('desserts')">
+    🍰 Desserts
+	</button>
+</div>
+        <div class="menu-grid">
+
+<div class="menu-card veg">
+    <img src="image/dark1.png" alt="Panner Pizza">
+
+    <div class="menu-info">
+        <h3>Panner Pizza</h3>
+		<p>Fresh capsicum, Panner, onion, tomato, sweet corn & mozzarella cheese</p>
+        <!-- Size Selector -->
+        <select class="qty-select" id="PannerPizzaSize"
+            onchange="updatePannerPizzaPrice()">
+            <option value="199">Regular - ₹199</option>
+            <option value="249">Medium - ₹249</option>
+            <option value="299">Large - ₹299</option>
+        </select>
+        <select class="qty-select" id="PannerPizzaQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="menu-btn"
+                onclick="addVegPizzaToCart()">
+                Add to Cart
+            </button>
+
+            <button class="menu-btn"
+                onclick="orderPannerPizzaWhatsApp()">
+                Order on WhatsApp
+            </button>
+        </div>
+    </div>
+</div>
+
+
+       <div class="menu-card veg">
+    <img src="image/burger2.png" alt="Veg Burger">
+    <div class="menu-info">
+        <h3> Veg Burger</h3>
+        <p class="price">₹69</p>
+        <p>Juicy burger loaded with fresh veggies.</p>
+
+        <select class="qty-select" id="burgerQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Burger',69,'burgerQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('veg Burger','burgerQty',69)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+        <div class="menu-card veg">
+    <img src="image/sandwhich.png" alt="Mix veg sandwich">
+    <div class="menu-info">
+        <h3>Mix Veg Sandwich</h3>
+        <p class="price">₹69</p>
+        <p>Perfectly grilled sandwich panner & Vegis with rich taste.</p>
+
+        <select class="qty-select" id="sandwichQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Mix Veg Sandwich',69,'sandwichQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Mix Veg Sandwich','sandwichQty',69)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+        <div class="menu-card veg">
+    <img src="image/momo.png" alt="Veg Momos">
+    <div class="menu-info">
+        <h3>Veg Momos</h3>
+        <p class="price">₹39</p>
+        <p>Steamed & fried momos served with spicy dip.</p>
+
+        <select class="qty-select" id="momosQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Veg Momos',49,'momosQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Veg Momos','momosQty',49)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+			
+	<div class="menu-card veg">
+    <img src="image/maggie1.png" alt="Maggie">
+    <div class="menu-info">
+        <h3>Maggie</h3>
+        <p class="price">₹49</p>
+        <p>Hot & tasty masala maggie cooked to perfection.</p>
+
+        <select class="qty-select" id="maggieQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Maggie',49,'maggieQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Maggie','maggieQty',49)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+			<div class="menu-card veg">
+    <img src="image/french1.png" alt="French Fries">
+    <div class="menu-info">
+        <h3>French Fries</h3>
+        <p class="price">₹49</p>
+        <p>Crispy golden fries served with Perry Perry dip.</p>
+
+        <select class="qty-select" id="friesQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('French Fries',49,'friesQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('French Fries','friesQty',49)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+			<div class="menu-card veg">
+    <img src="image/kulad1.png" alt="Kullhad Pizza">
+    <div class="menu-info">
+        <h3>Kullhad Pizza</h3>
+        <p class="price">₹99</p>
+        <p>Cheesy pizza served hot in traditional kullhad.</p>
+
+        <select class="qty-select" id="kullhadPizzaQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Kullhad Pizza',99,'kullhadPizzaQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Kullhad Pizza','kullhadPizzaQty',99)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+	<div class="menu-card milkshake">
+    <img src="image/milk1.png" alt="Chocolate Milkshake">
+    <div class="menu-info">
+        <h3>Chocolate Milkshake</h3>
+        <p class="price">₹69</p>
+        <p>Rich & creamy chocolate milkshake.</p>
+
+        <select class="qty-select" id="milkshakeQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Chocolate Milkshake',69,'milkshakeQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Chocolate Milkshake','milkshakeQty',69)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+
+<div class="menu-card veg">
+    <img src="image/puff1.png" alt="Paneer Puff">
+    <div class="menu-info">
+        <h3>Paneer Puff</h3>
+        <p class="price">₹39</p>
+        <p>Flaky puff stuffed with spicy paneer.</p>
+
+        <select class="qty-select" id="paneerPuffQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Paneer Puff',39,'paneerPuffQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Paneer Puff','paneerPuffQty',39)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+<div class="menu-card veg">
+    <img src="image/patato1.png" alt="Spring Potato">
+    <div class="menu-info">
+        <h3>Spring Potato</h3>
+        <p class="price">₹25</p>
+        <p>Crispy spiral fried potatoes.</p>
+
+        <select class="qty-select" id="springPotatoQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Spring Potato',25,'springPotatoQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Spring Potato','springPotatoQty',25)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+<div class="menu-card veg">
+    <img src="image/pannerst1.png" alt="Paneer Stick">
+    <div class="menu-info">
+        <h3>Paneer Stick</h3>
+        <p class="price">₹25</p>
+        <p>Crunchy deep-fried paneer sticks.</p>
+
+        <select class="qty-select" id="paneerStickQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Paneer Stick',25,'paneerStickQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Paneer Stick','paneerStickQty',25)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+<div class="menu-card veg">
+    <img src="image/mushroom1.png" alt="Mushroom Stick">
+    <div class="menu-info">
+        <h3>Mushroom Stick</h3>
+        <p class="price">₹25</p>
+        <p>Golden fried mushroom sticks.</p>
+
+        <select class="qty-select" id="mushroomStickQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Mushroom Stick',25,'mushroomStickQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Mushroom Stick','mushroomStickQty',25)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+<div class="menu-card nonveg">
+    <img src="image/prawn1.png" alt="Prawn Stick">
+    <div class="menu-info">
+        <h3>Prawn Stick</h3>
+        <p class="price">₹29</p>
+        <p>Crispy fried prawn sticks.</p>
+
+        <select class="qty-select" id="prawnStickQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Prawn Stick',29,'prawnStickQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Prawn Stick','prawnStickQty',29)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+	<div class="menu-card desserts">
+    <img src="image/candy1.png" alt="Cotton Candy">
+    <div class="menu-info">
+        <h3>Cotton Candy</h3>
+        <p class="price">₹10</p>
+        <p>Soft and sweet cotton candy.</p>
+
+        <select class="qty-select" id="cottonCandyQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Cotton Candy',10,'cottonCandyQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Cotton Candy','cottonCandyQty',10)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+	<div class="menu-card desserts">
+    <img src="image/pastry1.png" alt="Pastry">
+    <div class="menu-info">
+        <h3>Pastry</h3>
+        <p class="price">₹35</p>
+        <p>Fresh creamy pastry slice.</p>
+
+        <select class="qty-select" id="pastryQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Pastry',35,'pastryQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Pastry','pastryQty',35)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+	<div class="menu-card desserts">
+    <img src="image/mouse1.png" alt="Mousse">
+    <div class="menu-info">
+        <h3>Mousse</h3>
+        <p class="price">₹29</p>
+        <p>Soft and creamy chocolate mousse.</p>
+
+        <select class="qty-select" id="mousseQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Mousse',29,'mousseQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Mousse','mousseQty',29)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+<div class="menu-card veg">
+    <img src="image/Baby1.png" alt="Baby Corn Chilli">
+    <div class="menu-info">
+        <h3>Baby Corn Chilli</h3>
+        <p class="price">₹59</p>
+        <p>Spicy chilli baby corn.</p>
+
+        <select class="qty-select" id="babyCornQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Baby Corn Chilli',59,'babyCornQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Baby Corn Chilli','babyCornQty',59)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+<div class="menu-card veg">
+    <img src="image/panir2.png" alt="Crispy Paneer Fingers">
+    <div class="menu-info">
+        <h3>Crispy Paneer Fingers</h3>
+        <p class="price">₹49</p>
+        <p>Crunchy paneer finger snacks.</p>
+
+        <select class="qty-select" id="paneerFingerQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <button class="menu-btn"
+        onclick="addToCart('Crispy Paneer Fingers',49,'paneerFingerQty')">
+        Add to Cart
+    </button>
+
+    <button class="menu-btn"
+        onclick="orderOnWhatsApp('Crispy Paneer Fingers','paneerFingerQty',49)">
+        Order on WhatsApp
+    </button>
+</div>
+
+    </div>
+</div>
+
+<div class="menu-card nonveg">
+    <img src="image/chciken1.png" alt="Chicken Momo">
+    <div class="menu-info">
+        <h3>Chicken Momo</h3>
+        <p class="price">₹39</p>
+        <p>Juicy chicken momos served hot with spicy dip.</p>
+
+        <select class="qty-select" id="chickenMomoQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="menu-btn"
+                onclick="addToCart('Chicken Momo',79,'chickenMomoQty')">
+                Add to Cart
+            </button>
+
+            <button class="menu-btn"
+                onclick="orderOnWhatsApp('Chicken Momo','chickenMomoQty',79)">
+                Order on WhatsApp
+            </button>
+        </div>
+    </div>
+</div>
+<div class="menu-card nonveg">
+    <img src="image/cburger1.png" alt="Chicken Burger">
+    <div class="menu-info">
+        <h3>Chicken Burger</h3>
+        <p class="price">₹79</p>
+        <p>Crispy chicken patty with fresh veggies & sauce.</p>
+
+        <select class="qty-select" id="chickenBurgerQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+            <option value="4">Qty: 4</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="menu-btn"
+                onclick="addToCart('Chicken Burger',99,'chickenBurgerQty')">
+                Add to Cart
+            </button>
+
+            <button class="menu-btn"
+                onclick="orderOnWhatsApp('Chicken Burger','chickenBurgerQty',99)">
+                Order on WhatsApp
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="menu-card nonveg">
+    <img src="image/chick2.png" alt="Chicken Pizza">
+
+    <div class="menu-info">
+        <h3>Chicken Pizza</h3>
+	<p>Juicy chicken pieces, onion, capsicum, olives & mozzarella cheese</p>
+        <!-- Size Selector -->
+        <select class="qty-select" id="chickenPizzaSize"
+            onchange="updatePizzaPrice()">
+            <option value="219">Regular - ₹149</option>
+            <option value="269">Medium - ₹199</option>
+            <option value="319">Large - ₹249</option>
+        </select>
+
+        <select class="qty-select" id="chickenPizzaQty">
+            <option value="1">Qty: 1</option>
+            <option value="2">Qty: 2</option>
+            <option value="3">Qty: 3</option>
+        </select>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="menu-btn"
+                onclick="addChickenPizzaToCart()">
+                Add to Cart
+            </button>
+
+            <button class="menu-btn"
+                onclick="orderChickenPizzaWhatsApp()">
+                Order on WhatsApp
+            </button>
+        </div>
+    </div>
+</div>
+
+</div>
+</section>
+<!-- POPULAR ITEMS / BEST SELLERS -->
+<section class="popular-items">
+    <div class="popular-container">
+
+        <h2 class="section-title">Best <span>Sellers</span></h2>
+        <p class="section-subtitle">
+            Our most loved items chosen by customers
+        </p>
+
+        <div class="popular-grid">
+
+            <div class="popular-card">
+                <img src="image/pizza2.png" alt="Cheese Pizza">
+                <div class="popular-info">
+                    <h3>Cheese Burst Pizza</h3>
+                    <p>Loaded with extra cheese and fresh toppings.</p>
+
+                    <div class="popular-meta">
+                        <span class="price">₹199</span>
+                        <span class="rating">⭐ 4.8</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="popular-card">
+                <img src="image/burger2.png" alt="Burger">
+                <div class="popular-info">
+                    <h3>Classic Chicken Burger</h3>
+                    <p>Juicy chicken patty with fresh veggies.</p>
+
+                    <div class="popular-meta">
+                        <span class="price">₹69</span>
+                        <span class="rating">⭐ 4.7</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="popular-card">
+                <img src="image/momo2.png" alt="Momo">
+                <div class="popular-info">
+                    <h3>Spicy Fried Momos</h3>
+                    <p>Crispy momos tossed in spicy sauce.</p>
+
+                    <div class="popular-meta">
+                        <span class="price">₹49</span>
+                        <span class="rating">⭐ 4.6</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="popular-card">
+                <img src="image/sandwhich2.png" alt="Sandwich">
+                <div class="popular-info">
+                    <h3>Grilled Veg Sandwich</h3>
+                    <p>Healthy & tasty grilled sandwich.</p>
+
+                    <div class="popular-meta">
+                        <span class="price">₹69</span>
+                        <span class="rating">⭐ 4.5</span>
+                    </div>
+
+                </div>
+            </div>
+   
+			<div class="popular-card">
+				<img src="image/maggie2.png" alt="Maggie">
+				<div class="popular-info">
+					<h3>Masala Maggie</h3>
+					<p>Hot, spicy and delicious masala maggie.</p>
+
+					<div class="popular-meta">
+						<span class="price">₹49</span>
+						<span class="rating">⭐ 4.4</span>
+					</div>
+
+				</div>
+			</div>
+
+			<div class="popular-card">
+				<img src="image/french2.png" alt="French Fries">
+				<div class="popular-info">
+					<h3>French Fries</h3>
+					<p>Crispy golden fries served with perry perry dip.</p>
+
+					<div class="popular-meta">
+						<span class="price">₹49</span>
+						<span class="rating">⭐ 4.6</span>
+					</div>
+
+				</div>
+			</div>
+
+			<div class="popular-card">
+				<img src="image/kulad2.png" alt="Kullhad Pizza">
+				<div class="popular-info">
+					<h3>Kullhad Pizza</h3>
+					<p>Cheesy pizza served hot in traditional kullhad.</p>
+
+					<div class="popular-meta">
+						<span class="price">₹99</span>
+						<span class="rating">⭐ 4.7</span>
+					</div>
+
+				</div>
+			</div>
+
+			<div class="popular-card">
+				<img src="image/milk2.png" alt="Chocolate Milkshake">
+				<div class="popular-info">
+					<h3>Chocolate Milkshake</h3>
+					<p>Rich, creamy chocolate milkshake topped with choco.</p>
+
+					<div class="popular-meta">
+						<span class="price">₹69</span>
+						<span class="rating">⭐ 4.6</span>
+					</div>
+
+				</div>
+			</div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features" id="about">
+    <div class="features-container">
+
+        <h2 class="section-title">Why Customers <span>Love Us</span></h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🍕</div>
+                <h3>Fresh Ingredients</h3>
+                <p>We use only fresh, high-quality ingredients to serve delicious food every time.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Affordable Prices</h3>
+                <p>Best quality food at pocket-friendly prices for everyone.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">❤️</div>
+                <h3>Loved by Customers</h3>
+                <p>Trusted and loved by hundreds of happy customers every day.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CUSTOMER REVIEWS SECTION -->
+<section class="reviews">
+    <div class="reviews-container">
+
+        <h2 class="section-title">What Our <span>Customers Say</span></h2>
+        <p class="section-subtitle">Real reviews from our happy food lovers</p>
+
+        <div class="reviews-grid">
+
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="review-avatar">👤</span>
+                    <div>
+                        <h4>Rahul Sahoo</h4>
+                        <span class="review-rating">⭐⭐⭐⭐⭐</span>
+                    </div>
+                </div>
+                <p>
+                    Amazing taste! The pizza was hot, cheesy, and delivered super fast.
+                    Eat & Bite never disappoints.
+                </p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="review-avatar">👤</span>
+                    <div>
+                        <h4>Anita Sahoo</h4>
+                        <span class="review-rating">⭐⭐⭐⭐⭐</span>
+                    </div>
+                </div>
+                <p>
+                    Loved the momos and burger combo. Fresh ingredients and great quality.
+                    Highly recommended!
+                </p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="review-avatar">👤</span>
+                    <div>
+                        <h4>Vikas Rout</h4>
+                        <span class="review-rating">⭐⭐⭐⭐⭐</span>
+                    </div>
+                </div>
+                <p>
+                    Affordable prices and excellent taste. The sandwiches are my favorite!
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- LOCATION SECTION -->
+<section class="location">
+    <div class="location-container">
+
+        <div class="location-info">
+            <h2 class="section-title">Find <span>Us</span></h2>
+            <p>
+                Visit our outlet or order online for fast delivery.
+                We are always ready to serve you fresh and delicious food.
+            </p>
+
+            <ul class="location-details">
+                <li>📍 Address: Near Panchayat Office, Kantilo</li>
+                <li>📞 Phone: +91 7205457362</li>
+                <li>⏰ Open: 09:00 AM – 10:00 PM</li>
+            </ul>
+        </div>
+
+        <div class="location-map">
+            <!-- Updated Google Maps embed -->
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.7412584755483!2d85.89862861489994!3d20.260070986424468!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a1909c30ffab4d3%3A0x6cfd9dabcd8372ae!2sKantilo%2C%20Odisha%2C%20India!5e0!3m2!1sen!2sus!4v1705276937916!5m2!1sen!2sus"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER SECTION -->
+<footer class="footer" id="contact">
+    <div class="footer-container">
+
+        <!-- Brand -->
+        <div class="footer-box">
+            <h3 class="footer-logo">Eat & <span>Bite</span></h3>
+            <p>
+                Serving delicious pizzas, burgers, momos, and sandwiches made
+                with fresh ingredients and love. Taste happiness in every bite.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-box">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Menu</a></li>
+                <li><a href="#">Offers</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-box">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Order Online</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-box">
+            <h4>Contact</h4>
+            <ul class="footer-contact">
+                <li>📍 Near Pachayat Office, Kantilo</li>
+                <li>📞 +91 7205457362</li>
+                <li>✉️ support@eatbite.com</li>
+            </ul>
+
+            <div class="footer-social">
+                <a href="#">🌐</a>
+                <a href="#">📘</a>
+                <a href="#">📸</a>
+                <a href="#">🐦</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+        <p>© 2026 Eat & Bite. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<a href="tel:+917205457362" class="call-float">
+    📞
+</a>
+
+<a href="https://wa.me/917205457362"
+   class="whatsapp-float"
+   target="_blank">
+   💬
+</a>
+<script>
+let lastTotalAmount = 0;
+
+function orderOnWhatsApp(itemName, qtyId, price) {
+
+    // Get quantity
+    const qty = parseInt(document.getElementById(qtyId).value);
+
+    // Calculate total
+    const total = qty * price;
+    lastTotalAmount = total;
+
+    // WhatsApp message
+    const orderId = generateOrderId();
+
+const message =
+    "Hello Eat & Bite 👋\n\n" +
+    "🆔 Order ID: " + orderId + "\n\n" +
+    "🧾 Order Details\n" +
+    "Item: " + itemName + "\n" +
+    "Price: ₹" + price + "\n" +
+    "Quantity: " + qty + "\n" +
+    "-----------------\n" +
+    "💰 Total Amount: ₹" + total + "\n\n" +
+    "Please confirm payment.";
+
+    // Open WhatsApp
+    window.open(
+        "https://wa.me/917205457362?text=" + encodeURIComponent(message),
+        "_blank"
+    );
+
+    // Create UPI link with auto amount
+    const upiUrl =
+        "upi://pay?pa=7205457362-3@ybl" +
+        "&pn=Eat%20%26%20Bite" +
+        "&am=" + total +
+        "&cu=INR";
+
+    // Set UPI button link
+    document.getElementById("upiPayBtn").href = upiUrl;
+
+    // Show QR modal
+    setTimeout(() => {
+        document.getElementById("paymentModal").style.display = "flex";
+    }, 800);
+}
+// Close payment popup
+function closePayment() {
+    document.getElementById("paymentModal").style.display = "none";
+}
+function paymentDone() {
+
+    // generate order id
+    const orderId = generateOrderId();
+
+    // show order id to customer
+    document.getElementById("orderIdDisplay").innerText =
+        "🆔 Your Order ID: " + orderId;
+
+    // close payment popup
+    document.getElementById("paymentModal").style.display = "none";
+
+    // show success message
+    document.getElementById("paymentSuccess").style.display = "block";
+
+    // hide success after 5 seconds
+    setTimeout(() => {
+        document.getElementById("paymentSuccess").style.display = "none";
+    }, 5000);
+
+    // clear cart
+    cart = [];
+    localStorage.removeItem("cart");
+    updateCartCount();
+}
+
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+    }
+});
+</script>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Add item to cart
+function addToCart(itemName, price, qtyId) {
+    const qty = parseInt(document.getElementById(qtyId).value);
+
+    let found = cart.find(item => item.name === itemName);
+
+    if (found) {
+        found.qty += qty;
+    } else {
+        cart.push({ name: itemName, price: price, qty: qty });
+    }
+
+    updateCartCount();
+    alert(itemName + " added to cart");
+	localStorage.setItem("cart", JSON.stringify(cart));
+}
+function updateCartCount() {
+    let totalQty = 0;
+
+    cart.forEach(item => {
+        totalQty += item.qty;
+    });
+
+    const badge = document.getElementById("cartCount");
+
+    if (totalQty > 0) {
+        badge.innerText = totalQty;
+        badge.style.display = "inline-block";
+
+        // animation restart
+        badge.style.animation = "none";
+        badge.offsetHeight;
+        badge.style.animation = "pop 0.3s ease";
+    } else {
+        badge.style.display = "none";
+    }
+}
+
+// Open cart popup
+function openCart() {
+    let list = document.getElementById("cartItems");
+    list.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+    let itemTotal = item.price * item.qty;
+    total += itemTotal;
+
+    list.innerHTML += `
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+
+            <strong>${item.name}</strong>
+
+            <div style="display:flex; align-items:center; gap:8px;">
+                <button onclick="decreaseQty(${index})">➖</button>
+                <span>${item.qty}</span>
+                <button onclick="increaseQty(${index})">➕</button>
+            </div>
+
+            <span>₹${itemTotal}</span>
+
+            <button onclick="removeFromCart(${index})"
+                style="background:none;border:none;color:red;font-size:18px;">
+                ❌
+            </button>
+
+        </div>
+    `;
+});
+
+    document.getElementById("cartTotal").innerText = total;
+
+    document.getElementById("cartUpiBtn").href =
+        "upi://pay?pa=7205457362-3@ybl&pn=Eat%20%26%20Bite&am=" + total + "&cu=INR";
+const checkoutBtn = document.getElementById("checkoutBtn");
+
+if (cart.length === 0) {
+    checkoutBtn.disabled = true;
+    checkoutBtn.innerText = "Cart is Empty";
+    checkoutBtn.style.opacity = "0.5";
+} else {
+    checkoutBtn.disabled = false;
+    checkoutBtn.innerText = "Order on WhatsApp";
+    checkoutBtn.style.opacity = "1";
+}
+
+    document.getElementById("cartModal").style.display = "flex";
+}
+
+// Close cart
+function closeCart() {
+    document.getElementById("cartModal").style.display = "none";
+}
+
+// Order cart on WhatsApp
+
+function checkoutCart() {
+
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+
+    if (!name || !phone) {
+        alert("Please enter Name and Phone Number");
+        return;
+    }
+
+    const orderId = generateOrderId();
+
+let msg =
+"🛎️ New Order – Eat & Bite\n\n" +
+"🆔 Order ID: " + orderId + "\n\n" +
+"👤 Name: " + name + "\n" +
+"📞 Phone: " + phone + "\n\n" +
+"🧾 Order Items:\n";
+
+let total = 0;
+
+cart.forEach(item => {
+    msg += `${item.name} × ${item.qty} = ₹${item.price * item.qty}\n`;
+    total += item.price * item.qty;
+});
+
+msg += "\n-----------------\n";
+msg += "💰 Total Amount: ₹" + total + "\n\n";
+msg += "📌 Payment Status: Pending\n";
+msg += "Please complete the payment via UPI.";
+
+    window.open(
+        "https://wa.me/917205457362?text=" + encodeURIComponent(msg),
+        "_blank"
+    );
+
+    // clear cart after order
+    cart = [];
+    localStorage.removeItem("cart");
+    updateCartCount();
+
+    document.getElementById("cartModal").style.display = "none";
+}
+
+// ❌ Remove item
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    openCart();
+}
+
+// ➕ Increase quantity
+function increaseQty(index) {
+    cart[index].qty += 1;
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    openCart();
+}
+
+// ➖ Decrease quantity
+function decreaseQty(index) {
+    if (cart[index].qty > 1) {
+        cart[index].qty -= 1;
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+        openCart();
+    }
+}
+
+function sendBillToCustomer() {
+
+    let bill = "🧾 *Eat & Bite – Bill*\n\n";
+    let total = 0;
+
+    cart.forEach(item => {
+        bill += item.name + " × " + item.qty +
+                " = ₹" + (item.price * item.qty) + "\n";
+        total += item.price * item.qty;
+    });
+
+    bill += "\n💰 Total Paid: ₹" + total +
+            "\n\n🙏 Thank you for ordering!";
+
+    window.open(
+        "https://wa.me/?text=" + encodeURIComponent(bill),
+        "_blank"
+    );
+}
+</script>
+
+<script>
+function generateOrderId() {
+    const date = new Date();
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    const rand = Math.floor(1000 + Math.random() * 9000);
+
+    return `EB-${y}${m}${d}-${rand}`;
+}
+</script>
+
+<script>
+function filterMenu(type) {
+	document.getElementById("menuSearch").value = "";
+
+    const items = document.querySelectorAll('.menu-card');
+    const buttons = document.querySelectorAll('.cat-btn');
+
+    // reset buttons
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+    items.forEach(item => {
+        if (type === 'all') {
+            item.style.visibility = "visible";
+            item.style.position = "relative";
+            item.style.height = "auto";
+        } 
+        else if (item.classList.contains(type)) {
+            item.style.visibility = "visible";
+            item.style.position = "relative";
+            item.style.height = "auto";
+        } 
+        else {
+            item.style.visibility = "hidden";
+            item.style.position = "absolute";
+            item.style.height = "0";
+        }
+    });
+
+    document
+        .querySelector(`.cat-btn[data-type="${type}"]`)
+        .classList.add('active');
+}
+</script>
+
+<script>
+function updatePizzaPrice() {
+    const sizeSelect = document.getElementById("chickenPizzaSize");
+    document.getElementById("chickenPizzaPrice").innerText =
+        sizeSelect.value;
+}
+
+function addChickenPizzaToCart() {
+    const sizeSelect = document.getElementById("chickenPizzaSize");
+    const qty = parseInt(document.getElementById("chickenPizzaQty").value);
+
+    const price = parseInt(sizeSelect.value);
+    const sizeText = sizeSelect.options[sizeSelect.selectedIndex].text;
+
+    cart.push({
+        name: "Chicken Pizza (" + sizeText + ")",
+        price: price,
+        qty: qty
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert("Chicken Pizza added to cart");
+}
+
+function orderChickenPizzaWhatsApp() {
+    const sizeSelect = document.getElementById("chickenPizzaSize");
+    const qty = parseInt(document.getElementById("chickenPizzaQty").value);
+
+    const price = parseInt(sizeSelect.value);
+    const sizeText = sizeSelect.options[sizeSelect.selectedIndex].text;
+    const total = price * qty;
+    const orderId = generateOrderId();
+
+    const msg =
+        "Hello Eat & Bite 👋\n\n" +
+        "🆔 Order ID: " + orderId + "\n\n" +
+        "Item: Chicken Pizza\n" +
+        "Size: " + sizeText + "\n" +
+        "Qty: " + qty + "\n" +
+        "Price: ₹" + price + "\n" +
+        "-----------------\n" +
+        "💰 Total: ₹" + total;
+
+    window.open(
+        "https://wa.me/917205457362?text=" + encodeURIComponent(msg),
+        "_blank"
+    );
+}
+</script>
+<script>
+function addVegPizzaToCart() {
+
+    const sizeSelect = document.getElementById("PannerPizzaSize");
+    const qtySelect  = document.getElementById("PannerPizzaQty");
+
+    if (!sizeSelect || !qtySelect) {
+        alert("Paneer Pizza controls not found");
+        return;
+    }
+
+    const price = parseInt(sizeSelect.value);
+    const qty = parseInt(qtySelect.value);
+    const sizeText = sizeSelect.options[sizeSelect.selectedIndex].text;
+
+    cart.push({
+        name: "Paneer Pizza (" + sizeText + ")",
+        price: price,
+        qty: qty
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+
+    alert("Paneer Pizza added to cart");
+}
+</script>
+
+<script>
+function orderPannerPizzaWhatsApp() {
+
+    const sizeSelect = document.getElementById("PannerPizzaSize");
+    const qty = parseInt(document.getElementById("PannerPizzaQty").value);
+
+    const price = parseInt(sizeSelect.value);
+    const sizeText = sizeSelect.options[sizeSelect.selectedIndex].text;
+    const total = price * qty;
+    const orderId = generateOrderId();
+
+    const msg =
+        "Hello Eat & Bite 👋\n\n" +
+        "🆔 Order ID: " + orderId + "\n\n" +
+        "Item: Paneer Pizza\n" +
+        "Size: " + sizeText + "\n" +
+        "Qty: " + qty + "\n" +
+        "Price: ₹" + price + "\n" +
+        "-----------------\n" +
+        "💰 Total: ₹" + total;
+
+    window.open(
+        "https://wa.me/917205457362?text=" + encodeURIComponent(msg),
+        "_blank"
+    );
+}
+</script>
+
+<script>
+function searchMenu() {
+    const searchValue = document
+        .getElementById("menuSearch")
+        .value
+        .toLowerCase();
+
+    const items = document.querySelectorAll(".menu-card");
+
+    items.forEach(item => {
+        const text = item.innerText.toLowerCase();
+
+        if (text.includes(searchValue)) {
+            item.style.display = "";
+            item.style.visibility = "visible";
+            item.style.position = "relative";
+            item.style.height = "auto";
+        } else {
+            item.style.display = "none";
+        }
+    });
+}
+</script>
+
+<!-- PAYMENT MODAL -->
+<div id="paymentModal" class="payment-modal">
+    <div class="payment-box">
+        <h2>Scan & Pay</h2>
+        <p>Please complete payment to confirm your order</p>
+
+        <img src="image/payment/paymentscanner.png" alt="UPI QR Code">
+
+        <p class="upi-note">UPI ID hidden for security</p>
+
+        <a id="upiPayBtn"
+			href="#"
+			class="pay-btn">
+			Pay via UPI App
+		</a>
+			<button onclick="paymentDone()" class="confirm-btn">
+				✅ Payment Done
+			</button>
+
+        <button onclick="closePayment()" class="close-btn">Close</button>
+    </div>
+</div>
+<!-- PAYMENT SUCCESS MESSAGE -->
+<div id="paymentSuccess" style="
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:#161616;
+    color:#fff;
+    padding:30px 40px;
+    border-radius:20px;
+    text-align:center;
+    z-index:10000;
+">
+    <h2 style="color:#4caf50;">🎉 Payment Successful!</h2>
+
+	<p id="orderIdDisplay"
+		style="font-size:18px; margin-top:10px; color:#ffd54f;">
+	</p>
+
+<p>
+Thank you for your order.<br>
+We have received your payment.
+</p>
+
+	
+	<button onclick="sendBillToCustomer()" class="confirm-btn">
+		📄 Get Bill on WhatsApp
+	</button>
+
+</div>
+
+<!-- CART MODAL -->
+<div id="cartModal" class="payment-modal">
+  <div class="payment-box">
+    <h2>🛒 Your Cart</h2>
+
+    <div id="cartItems" style="text-align:left; margin:20px 0;"></div>
+	<div style="margin-bottom:15px; text-align:left;">
+    <input id="custName" type="text" placeholder="Your Name"
+           style="width:100%; padding:10px; margin-bottom:8px; border-radius:8px;">
+
+    <input id="custPhone" type="tel" placeholder="Phone Number"
+           style="width:100%; padding:10px; border-radius:8px;">
+</div>
+
+    <h3>Total: ₹<span id="cartTotal">0</span></h3>
+
+    <a id="cartUpiBtn" href="#" class="pay-btn">
+        Pay via UPI
+    </a>
+
+    <button id="checkoutBtn"
+			onclick="checkoutCart()"
+			class="confirm-btn">
+		Order on WhatsApp
+	</button>
+
+    <button onclick="closeCart()" class="close-btn">Close</button>
+  </div>
+</div>
+
+</body>
+</html>
